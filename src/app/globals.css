@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/*
+  Design tokens — see README "Design notes" for the reasoning.
+  Ink (deep indigo) + paper (warm off-white) as the base, spark (ember)
+  as the primary action color, match (mint) reserved for match/success
+  states so it stays meaningful when it appears.
+*/
+@theme {
+  --color-ink: #14162b;
+  --color-ink-soft: #4a4d6b;
+  --color-paper: #fafaf8;
+  --color-spark: #ff5a3c;
+  --color-spark-dark: #e14a2c;
+  --color-match: #00c896;
+  --color-line: #e4e1d8;
+
+  --font-display: var(--font-rubik), system-ui, sans-serif;
+  --font-body: var(--font-heebo), system-ui, sans-serif;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-spark);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Signature hero animation — two card fragments drifting together
+   (spec section 27: "ה-AI ... מחבר בין האנשים המתאימים"). */
+@keyframes df-drift-in-start {
+  from {
+    transform: translate(28px, 10px) rotate(6deg);
+    opacity: 0;
+  }
+  to {
+    transform: translate(0, 0) rotate(-4deg);
+    opacity: 1;
+  }
+}
+
+@keyframes df-drift-in-end {
+  from {
+    transform: translate(-28px, -6px) rotate(-6deg);
+    opacity: 0;
+  }
+  to {
+    transform: translate(0, 0) rotate(3deg);
+    opacity: 1;
+  }
+}
+
+@keyframes df-spark-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
